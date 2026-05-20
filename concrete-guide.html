@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concrete.xyz — Complete Protocol Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080a0f;
+  --bg2: #0d1018;
+  --bg3: #111520;
+  --surface: #161b27;
+  --surface2: #1c2233;
+  --border: #232b3e;
+  --border2: #2d3a54;
+  --accent: #4fffb0;
+  --accent2: #00e5ff;
+  --accent3: #7c6aff;
+  --accent4: #ff6b35;
+  --text: #e8edf8;
+  --text2: #9aa5c0;
+  --text3: #5c6b8a;
+  --gold: #f0c040;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent3); border-radius: 2px; }
+
+/* GRID BACKGROUND */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(76,255,176,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(76,255,176,0.025) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(8,10,15,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.nav-links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(79,255,176,0.05);
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 40px 60px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,255,176,0.06) 0%, rgba(124,106,255,0.04) 40%, transparent 70%);
+  pointer-events: none;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%,-50%) scale(1.08); opacity: 0.7; }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(79,255,176,0.08);
+  border: 1px solid rgba(79,255,176,0.3);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 96px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s ease 0.1s both;
+}
+
+.hero h1 span.green { color: var(--accent); }
+.hero h1 span.blue { color: var(--accent2); }
+
+.hero-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 640px;
+  margin-bottom: 48px;
+  line-height: 1.7;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+
+.stat-pill {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 12px 24px;
+  text-align: center;
+}
+
+.stat-val {
+  font-family: 'Space Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+}
+
+.stat-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #000;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79,255,176,0.3); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 13px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTION LAYOUT */
+.section {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-tag::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.section-title {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.section-title .acc { color: var(--accent); }
+.section-title .acc2 { color: var(--accent2); }
+.section-title .acc3 { color: var(--accent3); }
+
+.section-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 600px;
+  margin-top: 16px;
+  line-height: 1.8;
+}
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* WHAT IS CONCRETE */
+.what-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.what-cell {
+  background: var(--bg2);
+  padding: 36px;
+  transition: background 0.2s;
+}
+.what-cell:hover { background: var(--surface); }
+
+.what-cell-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.what-cell h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.what-cell p {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* CARDS GRID */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-line, var(--accent)), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover::before { opacity: 1; }
+.card:hover { border-color: var(--border2); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+
+.card-icon {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+.card-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1px solid;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tag-green { color: var(--accent); border-color: rgba(79,255,176,0.3); background: rgba(79,255,176,0.05); }
+.tag-blue { color: var(--accent2); border-color: rgba(0,229,255,0.3); background: rgba(0,229,255,0.05); }
+.tag-purple { color: var(--accent3); border-color: rgba(124,106,255,0.3); background: rgba(124,106,255,0.05); }
+.tag-orange { color: var(--accent4); border-color: rgba(255,107,53,0.3); background: rgba(255,107,53,0.05); }
+.tag-gold { color: var(--gold); border-color: rgba(240,192,64,0.3); background: rgba(240,192,64,0.05); }
+
+/* VAULT TABLE */
+.vault-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+
+.vault-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: left;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.vault-table td {
+  padding: 14px 16px;
+  background: var(--bg2);
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+
+.vault-table tr:hover td {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.vault-table td:first-child { border-radius: 6px 0 0 6px; border-left: 1px solid transparent; }
+.vault-table tr:hover td:first-child { border-left-color: var(--accent); }
+.vault-table td:last-child { border-radius: 0 6px 6px 0; }
+
+.vault-name { font-weight: 700; color: var(--text); font-family: 'Syne', sans-serif; font-size: 13px; }
+.vault-apy { color: var(--accent); font-weight: 700; font-size: 14px; }
+.vault-tvl { color: var(--text2); }
+.vault-network {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+
+/* STEPS */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.step {
+  background: var(--bg2);
+  padding: 32px;
+  position: relative;
+  transition: background 0.2s;
+}
+.step:hover { background: var(--surface); }
+
+.step-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--border2);
+  position: absolute;
+  top: 16px; right: 20px;
+  line-height: 1;
+}
+
+.step-icon { font-size: 22px; margin-bottom: 14px; }
+
+.step h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.step p {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* POINTS SECTION */
+.points-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.points-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.points-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.points-list {
+  list-style: none;
+}
+
+.points-list li {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.5;
+}
+.points-list li:last-child { border-bottom: none; }
+
+.points-list li::before {
+  content: '→';
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* AUDIT BADGES */
+.audits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.audit-badge {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.audit-badge:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.audit-badge .name {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 8px;
+}
+
+.audit-badge .type {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 1px;
+}
+
+/* INVESTORS */
+.investors-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.investor-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+  transition: all 0.15s;
+}
+.investor-chip:hover { border-color: var(--border2); color: var(--text); }
+
+/* COMMUNITY TOOLS */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.tool-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.25s;
+}
+.tool-card:hover { border-color: var(--border2); transform: translateY(-3px); box-shadow: 0 16px 50px rgba(0,0,0,0.5); }
+
+.tool-card-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tool-icon {
+  font-size: 28px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.tool-card-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tool-card-header .tool-url {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+.tool-card-body {
+  padding: 20px 24px;
+}
+
+.tool-card-body p {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.tool-features {
+  list-style: none;
+  margin-bottom: 18px;
+}
+.tool-features li {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text2);
+  padding: 4px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tool-features li .feat-icon { flex-shrink: 0; }
+
+.tool-card-footer {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tool-link {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tool-link:hover { color: #fff; }
+
+/* GAME CARD SPECIAL */
+.game-card {
+  background: linear-gradient(135deg, var(--bg2) 0%, #0f0815 100%);
+  border-color: rgba(124,106,255,0.3);
+}
+.game-card:hover { border-color: var(--accent3); box-shadow: 0 16px 50px rgba(124,106,255,0.2); }
+
+/* GLOSSARY */
+.glossary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.glossary-term {
+  background: var(--bg2);
+  padding: 20px 24px;
+  transition: background 0.2s;
+}
+.glossary-term:hover { background: var(--surface); }
+
+.g-term {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.g-def {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* OFFICIAL LINKS */
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.official-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.official-link:hover { border-color: var(--accent); transform: translateX(4px); }
+
+.link-icon {
+  font-size: 18px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.link-info .link-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.link-info .link-url {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+}
+
+/* FEATURE BANNER */
+.feature-banner {
+  background: linear-gradient(135deg, rgba(79,255,176,0.06), rgba(0,229,255,0.04), rgba(124,106,255,0.06));
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.feature-banner h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.feature-banner p {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+  position: relative;
+  z-index: 1;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 40px;
+  text-align: center;
+}
+
+footer .footer-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 1px;
+}
+
+footer .disclaimer {
+  margin-top: 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* REVEAL - no hiding, always visible */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* CHAIN PILL */
+.chain-pill {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.chain-eth { background: rgba(100,149,237,0.15); color: #6495ed; border: 1px solid rgba(100,149,237,0.3); }
+.chain-arb { background: rgba(40,160,240,0.12); color: #28a0f0; border: 1px solid rgba(40,160,240,0.3); }
+.chain-bera { background: rgba(255,184,0,0.12); color: #ffb800; border: 1px solid rgba(255,184,0,0.3); }
+.chain-kat { background: rgba(124,106,255,0.12); color: #9b8fff; border: 1px solid rgba(124,106,255,0.3); }
+.chain-stable { background: rgba(79,255,176,0.1); color: var(--accent); border: 1px solid rgba(79,255,176,0.25); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 0 16px; }
+  .nav-links { display: none; }
+  .hero { padding: 80px 20px 40px; }
+  .section { padding: 60px 20px; }
+  .what-grid, .glossary, .points-grid { grid-template-columns: 1fr; }
+  .feature-banner { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .steps { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">CONCRETE.XYZ</a>
+  <div class="nav-links">
+    <a href="#what">What Is It</a>
+    <a href="#earn">Earn App</a>
+    <a href="#vaults">Vaults</a>
+    <a href="#points">Points</a>
+    <a href="#start">Get Started</a>
+    <a href="#security">Security</a>
+    <a href="#tools">Tools</a>
+    <a href="#glossary">Glossary</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Complete Protocol Guide — 2026
+  </div>
+  <h1>
+    The <span class="green">Complete</span><br>
+    <span class="blue">Concrete.xyz</span><br>
+    Guide
+  </h1>
+  <p class="hero-sub">
+    From beginner to expert — everything you need to understand, use, and master Concrete Protocol. Institutional-grade on-chain finance, explained completely.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-pill">
+      <span class="stat-val">$902.3M</span>
+      <span class="stat-lbl">Assets on Platform</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-val">$11.25B</span>
+      <span class="stat-lbl">Total Processed</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-val">6+</span>
+      <span class="stat-lbl">Audit Firms</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-val">20+</span>
+      <span class="stat-lbl">Supported Assets</span>
+    </div>
+  </div>
+  <div class="hero-ctas">
+    <a href="https://app.concrete.xyz/earn" target="_blank" class="btn-primary">🚀 Launch App</a>
+    <a href="https://points.concrete.xyz" target="_blank" class="btn-secondary">⬡ Earn Points</a>
+    <a href="https://docs.concrete.xyz" target="_blank" class="btn-secondary">📄 Docs</a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WHAT IS CONCRETE -->
+<section class="section" id="what">
+  <div class="section-header reveal">
+    <div class="section-tag">01 — Overview</div>
+    <h2 class="section-title">What Is <span class="acc">Concrete?</span></h2>
+    <p class="section-desc">Concrete is institutional-grade on-chain finance yield infrastructure — a platform that generates yield for any digital asset, on any chain, with transparent risk-managed performance built for scale.</p>
+  </div>
+
+  <div class="what-grid reveal">
+    <div class="what-cell">
+      <div class="what-cell-icon">🏗️</div>
+      <h3>Yield Infrastructure</h3>
+      <p>Concrete acts as the underlying infrastructure layer that powers high-yield DeFi products. It's not just a yield farm — it's an entire system that sources, optimizes, and manages yield strategies across multiple blockchains automatically using quantitative algorithms.</p>
+    </div>
+    <div class="what-cell">
+      <div class="what-cell-icon">🏛️</div>
+      <h3>Institutional Grade</h3>
+      <p>Unlike most DeFi protocols built for retail speculators, Concrete is designed for institutions, custodians, and large capital operators. It integrates with major custodians like BitGo, Fireblocks, Coinbase Custody, Copper, Anchorage, and more via AssetCX.</p>
+    </div>
+    <div class="what-cell">
+      <div class="what-cell-icon">⛓️</div>
+      <h3>Multi-Chain</h3>
+      <p>Concrete operates across Ethereum, Arbitrum, Berachain, Katana, Morph, and more. A single deposit can be routed through protocols on different chains to maximize yield while the system handles all bridging and rebalancing behind the scenes.</p>
+    </div>
+    <div class="what-cell">
+      <div class="what-cell-icon">🤖</div>
+      <h3>Automated Vaults</h3>
+      <p>Concrete's quantitative system automatically allocates, rebalances, and compounds your yield across the best on-chain opportunities. You deposit once — the system does all the heavy lifting: strategy selection, rebalancing, harvesting, and compounding.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- THREE PILLARS -->
+<section class="section" id="earn">
+  <div class="section-header reveal">
+    <div class="section-tag">02 — Products</div>
+    <h2 class="section-title">Three <span class="acc2">Core</span> Products</h2>
+    <p class="section-desc">Concrete operates through three distinct product lines, each serving a different market segment from retail DeFi users to large institutional capital.</p>
+  </div>
+
+  <div class="cards-grid reveal">
+    <div class="card" style="--accent-line: var(--accent);">
+      <div class="card-icon">💰</div>
+      <div class="card-title">Earn — app.concrete.xyz</div>
+      <div class="card-desc">
+        The main DeFi application for retail and professional users. Deposit assets into automated yield vaults that intelligently allocate capital across protocols like Morpho, Pendle, Euler, and many more. Earn APY plus Concrete Points on every deposit. Supports 20+ assets across multiple chains. Connect your wallet, pick a vault, deposit — done.
+      </div>
+      <span class="card-tag tag-green">Retail + Pro</span>
+    </div>
+
+    <div class="card" style="--accent-line: var(--accent3);">
+      <div class="card-icon">🏦</div>
+      <div class="card-title">AssetCX — Custodian Yield</div>
+      <div class="card-desc">
+        Assets remain in the custody of major centralized finance platforms (BitGo, Fireblocks, Binance, Coinbase, Ceffu, Copper, Hex Trust, Zodia, Cobo) while still earning yield on Concrete's infrastructure. This is revolutionary — institutions don't have to move assets out of their secure custody to access DeFi yield. Apply via enquiry form on concrete.xyz.
+      </div>
+      <span class="card-tag tag-purple">Institutional</span>
+    </div>
+
+    <div class="card" style="--accent-line: var(--accent2);">
+      <div class="card-icon">🏢</div>
+      <div class="card-title">Enterprise — enterprise.concrete.xyz</div>
+      <div class="card-desc">
+        A white-label institutional solution allowing industry leaders to build on top of Concrete's infrastructure. Developers can create custom "Builds" using Concrete's smart contract framework. Documented via enterprise.concrete.xyz and developers.concrete.xyz. Designed for exchanges, funds, and large protocol partners.
+      </div>
+      <span class="card-tag tag-blue">Enterprise / B2B</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- VAULT BREAKDOWN -->
+<section class="section" id="vaults">
+  <div class="section-header reveal">
+    <div class="section-tag">03 — Active Vaults</div>
+    <h2 class="section-title">Live <span class="acc">Vault</span> Directory</h2>
+    <p class="section-desc">All vaults listed on app.concrete.xyz as of May 2026. Each vault accepts specific assets and routes yield through Concrete's strategy engine. APYs are target/base rates and fluctuate.</p>
+  </div>
+
+  <div class="reveal" style="overflow-x:auto;">
+    <table class="vault-table">
+      <thead>
+        <tr>
+          <th>Vault Name</th>
+          <th>Network</th>
+          <th>TVL</th>
+          <th>Key Assets</th>
+          <th>APY</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="vault-name">WeETH Vault</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$688.1M</td>
+          <td class="vault-tvl">weETH, ETH, USDC</td>
+          <td class="vault-apy">Institutional</td>
+          <td><span class="card-tag tag-purple">Flagship</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Concrete DeFi USDT</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$50.1M</td>
+          <td class="vault-tvl">USDT</td>
+          <td class="vault-apy">8.5%</td>
+          <td><span class="card-tag tag-green">Stable</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Stable Pre-Deposit</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$776.1M</td>
+          <td class="vault-tvl">USDT, frxUSD</td>
+          <td class="vault-apy">1.5% base</td>
+          <td><span class="card-tag tag-blue">Pre-Launch</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Bitcoin Bera (Lombard)</span></td>
+          <td><span class="chain-pill chain-bera">Berachain</span></td>
+          <td class="vault-tvl">$88.1M</td>
+          <td class="vault-tvl">WBTC, LBTC</td>
+          <td class="vault-apy">Multi-reward</td>
+          <td><span class="card-tag tag-orange">BTC</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Ethena Bera</span></td>
+          <td><span class="chain-pill chain-bera">Berachain</span></td>
+          <td class="vault-tvl">$71.6M</td>
+          <td class="vault-tvl">USDe, sUSDe</td>
+          <td class="vault-apy">Multi-reward</td>
+          <td><span class="card-tag tag-green">Stable</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">WBTC Vault</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$4.4M</td>
+          <td class="vault-tvl">WBTC</td>
+          <td class="vault-apy">7%</td>
+          <td><span class="card-tag tag-orange">BTC</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Movement Ethereum</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$50.6M</td>
+          <td class="vault-tvl">rsETH, WETH, ezETH</td>
+          <td class="vault-apy">20%</td>
+          <td><span class="card-tag tag-blue">ETH</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Movement Bitcoin</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$2.1M</td>
+          <td class="vault-tvl">WBTC, LBTC, stBTC</td>
+          <td class="vault-apy">11.5%</td>
+          <td><span class="card-tag tag-orange">BTC</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Corn Bitcoin</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$73.6M</td>
+          <td class="vault-tvl">uniBTC, LBTC, SolvBTC</td>
+          <td class="vault-apy">Multi-reward</td>
+          <td><span class="card-tag tag-orange">BTC</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Morpho Bitcoin</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$120.7K</td>
+          <td class="vault-tvl">LBTC</td>
+          <td class="vault-apy">9.14%</td>
+          <td><span class="card-tag tag-orange">BTC</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Morpho USD</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$12.5K</td>
+          <td class="vault-tvl">USDC</td>
+          <td class="vault-apy">13.08%</td>
+          <td><span class="card-tag tag-green">Stable</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Morpho Ethereum</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$9.9K</td>
+          <td class="vault-tvl">WETH</td>
+          <td class="vault-apy">7.82%</td>
+          <td><span class="card-tag tag-blue">ETH</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">sEIGEN Vault</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$7.9M</td>
+          <td class="vault-tvl">EIGEN</td>
+          <td class="vault-apy">9%</td>
+          <td><span class="card-tag tag-purple">Restaking</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">frxUSD+</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$3.9M</td>
+          <td class="vault-tvl">frxUSD</td>
+          <td class="vault-apy">7.3%</td>
+          <td><span class="card-tag tag-green">Stable</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Corn Stables</span></td>
+          <td><span class="chain-pill chain-eth">Ethereum</span></td>
+          <td class="vault-tvl">$6.4M</td>
+          <td class="vault-tvl">USDT</td>
+          <td class="vault-apy">10%</td>
+          <td><span class="card-tag tag-green">Stable</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Berachain Stables</span></td>
+          <td><span class="chain-pill chain-bera">Berachain</span></td>
+          <td class="vault-tvl">$75.9K</td>
+          <td class="vault-tvl">USD₮0, USDe, HONEY</td>
+          <td class="vault-apy">9.29%</td>
+          <td><span class="card-tag tag-bera">Bera</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Berachain BERA</span></td>
+          <td><span class="chain-pill chain-bera">Berachain</span></td>
+          <td class="vault-tvl">$17.3K</td>
+          <td class="vault-tvl">WBERA</td>
+          <td class="vault-apy">142.73%</td>
+          <td><span class="card-tag tag-gold">🔥 High APY</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Katana AUSD</span></td>
+          <td><span class="chain-pill chain-kat">Katana</span></td>
+          <td class="vault-tvl">New</td>
+          <td class="vault-tvl">AUSD</td>
+          <td class="vault-apy">86%</td>
+          <td><span class="card-tag tag-purple">Katana</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">Arbitrum Drip Vault</span></td>
+          <td><span class="chain-pill chain-arb">Arbitrum</span></td>
+          <td class="vault-tvl">$8.7K</td>
+          <td class="vault-tvl">USDe, syrupUSDC, ezETH</td>
+          <td class="vault-apy">9.65%</td>
+          <td><span class="card-tag tag-blue">ARB Rewards</span></td>
+        </tr>
+        <tr>
+          <td><span class="vault-name">USDai DEX & MM</span></td>
+          <td><span class="chain-pill chain-arb">Arbitrum</span></td>
+          <td class="vault-tvl">$85.8M</td>
+          <td class="vault-tvl">USDC</td>
+          <td class="vault-apy">1.5%</td>
+          <td><span class="card-tag tag-blue">Arbitrum</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);margin-top:12px;">
+    ⚠ APYs are live, dynamic rates — always check app.concrete.xyz for current figures. Not financial advice.
+  </p>
+</section>
+
+<hr class="divider">
+
+<!-- HOW TO GET STARTED -->
+<section class="section" id="start">
+  <div class="section-header reveal">
+    <div class="section-tag">04 — Getting Started</div>
+    <h2 class="section-title">How To <span class="acc">Start</span> Earning</h2>
+    <p class="section-desc">A step-by-step walkthrough from zero to your first deposit earning yield on Concrete Protocol.</p>
+  </div>
+
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🦊</div>
+      <h3>Get a Wallet</h3>
+      <p>Install MetaMask, Rabby, or Coinbase Wallet. Create a wallet and securely save your seed phrase — never share it with anyone. Fund it with ETH for gas fees.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">💱</div>
+      <h3>Acquire Assets</h3>
+      <p>Buy the asset you want to deposit (USDT, WBTC, weETH, USDC, etc.) on a CEX like Coinbase or Binance, then withdraw to your wallet address.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🌐</div>
+      <h3>Visit App</h3>
+      <p>Navigate to app.concrete.xyz. Ensure you're on the correct URL. Connect your wallet via the "Connect" button in the top right corner.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🔍</div>
+      <h3>Choose a Vault</h3>
+      <p>Browse the vault list. Filter by asset type, network, or APY. Consider your risk tolerance — stable vaults are lower risk; exotic chains may carry more risk.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-icon">✅</div>
+      <h3>Approve & Deposit</h3>
+      <p>Click the vault, enter your deposit amount, approve the token spend, then confirm the deposit transaction. You'll receive vault shares (ctTokens) representing your position.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">06</div>
+      <div class="step-icon">📈</div>
+      <h3>Earn & Track</h3>
+      <p>Your deposit automatically earns APY + Concrete Points. Monitor via the app dashboard. Withdraw anytime by returning to the vault and using the withdrawal function.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;" class="reveal">
+    <div class="card" style="--accent-line:var(--accent2); background: rgba(0,229,255,0.03);">
+      <div class="card-icon">💡</div>
+      <div class="card-title">Pro Tip: Use Enso for Swap & Deposit</div>
+      <div class="card-desc">Most Concrete vaults support "Swap and Deposit" via Enso. This means even if you hold ETH, USDC, or USDT, you can deposit into almost any vault without manually swapping first — Enso handles the conversion in the same transaction, saving gas and time.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- POINTS PROGRAM -->
+<section class="section" id="points">
+  <div class="section-header reveal">
+    <div class="section-tag">05 — Rewards</div>
+    <h2 class="section-title">Concrete <span class="acc">Points</span> Program</h2>
+    <p class="section-desc">Concrete Points are the protocol's reward system — earned through depositing, social engagement, and community participation. They are likely a precursor to a future token airdrop.</p>
+  </div>
+
+  <div class="points-grid reveal">
+    <div class="points-card">
+      <h3>💰 How to Earn Points</h3>
+      <ul class="points-list">
+        <li>Deposit into any active Concrete vault — earn continuously while deposited</li>
+        <li>Follow @ConcreteXYZ on X (Twitter)</li>
+        <li>Join the official Concrete Discord server</li>
+        <li>Write tweets about your vault experience</li>
+        <li>Share details about vault features and protection</li>
+        <li>Complete social quests on points.concrete.xyz</li>
+        <li>Refer new users to the protocol</li>
+        <li>Participate in ecosystem events and campaigns</li>
+      </ul>
+    </div>
+    <div class="points-card">
+      <h3>⚡ Points Strategy</h3>
+      <ul class="points-list">
+        <li>Larger deposits = more points per unit of time</li>
+        <li>Some vaults earn bonus multiplier points</li>
+        <li>Points from completed campaigns still count in totals</li>
+        <li>Stacking social tasks + deposits maximizes accumulation</li>
+        <li>Track your rank on the points leaderboard</li>
+        <li>Points are tracked by Absinthe.network infrastructure</li>
+        <li>Watch for limited-time boosted quests and campaigns</li>
+        <li>Earlier participants generally accumulate more points</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;" class="reveal">
+    <div class="card" style="--accent-line: var(--gold);">
+      <div class="card-icon">🗿</div>
+      <div class="card-title">The MOAI Identity</div>
+      <div class="card-desc">Concrete's community has adopted the 🗿 Moai emoji as its iconic identity. Active community members, early depositors, and ecosystem builders are called "MOAIs." This identity runs deep — from the community game "MOAI SAVES: DeFi Rescue" to community-built tools. Being a MOAI means you're an active, committed participant in the Concrete ecosystem. Embrace the stone.</div>
+      <span class="card-tag tag-gold">Community Identity</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- HOW VAULTS WORK DEEP DIVE -->
+<section class="section" id="how">
+  <div class="section-header reveal">
+    <div class="section-tag">06 — Deep Dive</div>
+    <h2 class="section-title">How <span class="acc3">Vaults</span> Actually Work</h2>
+    <p class="section-desc">Understanding the mechanics behind Concrete's automated yield generation at an expert level.</p>
+  </div>
+
+  <div class="cards-grid reveal">
+    <div class="card" style="--accent-line: var(--accent);">
+      <div class="card-icon">🗄️</div>
+      <div class="card-title">ERC-4626 Vault Standard</div>
+      <div class="card-desc">Concrete vaults follow the ERC-4626 tokenized vault standard. When you deposit, you receive vault shares (e.g. ctUSDT, ctWBTC). These shares represent your proportional ownership of the vault's total assets. As yield accrues, each share becomes worth more of the underlying asset — no claiming required.</div>
+      <span class="card-tag tag-green">Technical</span>
+    </div>
+
+    <div class="card" style="--accent-line: var(--accent2);">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">Quantitative Strategy Engine</div>
+      <div class="card-desc">The vault's funds are managed by Concrete's proprietary quantitative system. This system monitors APYs, risk metrics, liquidity, and on-chain data across dozens of DeFi protocols simultaneously, then reallocates capital to optimize risk-adjusted returns. It rebalances automatically without any user action required.</div>
+      <span class="card-tag tag-blue">Automated</span>
+    </div>
+
+    <div class="card" style="--accent-line: var(--accent3);">
+      <div class="card-icon">🔄</div>
+      <div class="card-title">Multi-Protocol Routing</div>
+      <div class="card-desc">A single Concrete vault doesn't just use one DeFi protocol — it allocates across Morpho, Pendle, Euler, and ecosystem-specific protocols like Kodiak, Dolomite, Beraborrow, and more. The system is always sourcing yield from the best available opportunities across the entire DeFi landscape.</div>
+      <span class="card-tag tag-purple">Multi-Protocol</span>
+    </div>
+
+    <div class="card" style="--accent-line: var(--accent4);">
+      <div class="card-icon">🔗</div>
+      <div class="card-title">Cross-Chain Strategies</div>
+      <div class="card-desc">Some vaults bridge assets to target chains (e.g. Berachain, Movement) to capture ecosystem incentives. When an ecosystem launches with heavy token rewards, Concrete's system routes capital there to capture outsized APY before the market normalizes. This is why Movement vaults show 20% APY — ecosystem launch incentives.</div>
+      <span class="card-tag tag-orange">Cross-Chain</span>
+    </div>
+
+    <div class="card" style="--accent-line: var(--accent);">
+      <div class="card-icon">📊</div>
+      <div class="card-title">APY Types Explained</div>
+      <div class="card-desc"><strong style="color:var(--accent)">Base APY</strong> — the guaranteed minimum from current allocations. <strong style="color:var(--accent2)">Target APY</strong> — the goal APY the strategy aims to hit consistently. <strong style="color:var(--accent3)">Peak APY</strong> — the highest APY this vault has ever achieved. <strong style="color:var(--gold)">Institutional</strong> — APY is custom-quoted for institutional depositors.</div>
+      <span class="card-tag tag-green">Reference</span>
+    </div>
+
+    <div class="card" style="--accent-line: var(--accent2);">
+      <div class="card-icon">💎</div>
+      <div class="card-title">Vault Shares & Withdrawals</div>
+      <div class="card-desc">Your vault shares (ctTokens) automatically appreciate over time as yield compounds. To exit, you simply burn your shares and receive back the underlying asset plus earned yield. Withdrawal times depend on the vault's liquidity position — some are instant, some have short delays depending on strategy allocation.</div>
+      <span class="card-tag tag-blue">Mechanics</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SECURITY -->
+<section class="section" id="security">
+  <div class="section-header reveal">
+    <div class="section-tag">07 — Security</div>
+    <h2 class="section-title">Security &amp; <span class="acc">Audits</span></h2>
+    <p class="section-desc">Concrete has been audited by six leading smart contract security firms, representing an institutional-grade commitment to code safety. Security is described as "in our foundation."</p>
+  </div>
+
+  <div class="audits-grid reveal">
+    <div class="audit-badge">
+      <div style="font-size:24px;">🔐</div>
+      <div class="name">Cantina</div>
+      <div class="type">Smart Contract Audit</div>
+    </div>
+    <div class="audit-badge">
+      <div style="font-size:24px;">🛡️</div>
+      <div class="name">Code4rena</div>
+      <div class="type">Competitive Audit</div>
+    </div>
+    <div class="audit-badge">
+      <div style="font-size:24px;">🔒</div>
+      <div class="name">Halborn</div>
+      <div class="type">Security Audit</div>
+    </div>
+    <div class="audit-badge">
+      <div style="font-size:24px;">✅</div>
+      <div class="name">Zellic</div>
+      <div class="type">Code Audit</div>
+    </div>
+    <div class="audit-badge">
+      <div style="font-size:24px;">👁️</div>
+      <div class="name">Hypernative</div>
+      <div class="type">Real-time Monitoring</div>
+    </div>
+    <div class="audit-badge">
+      <div style="font-size:24px;">🌑</div>
+      <div class="name">zeroShadow</div>
+      <div class="type">Security Research</div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;" class="reveal">
+    <div class="cards-grid">
+      <div class="card" style="--accent-line:var(--accent)">
+        <div class="card-icon">⚠️</div>
+        <div class="card-title">Risk Factors to Understand</div>
+        <div class="card-desc">All DeFi carries risk. Key risks include: smart contract vulnerabilities (mitigated by audits), underlying protocol risk (Morpho, Pendle, etc. could have bugs), bridge risk for cross-chain vaults, liquidity risk (withdrawal delays during market stress), and oracle/price feed risks. Never deposit more than you can afford to lose.</div>
+        <span class="card-tag tag-orange">Risk Awareness</span>
+      </div>
+      <div class="card" style="--accent-line:var(--accent2)">
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">Institutional Risk Standards</div>
+        <div class="card-desc">Concrete's institutional design includes transparent on-chain data, verified smart contracts, real-time monitoring by Hypernative, and custodian-integrated AssetCX that keeps institutional assets in regulated custody even while earning DeFi yield. The combination reduces counterparty and custody risk significantly versus raw DeFi.</div>
+        <span class="card-tag tag-blue">Institutional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- BACKERS -->
+<section class="section" id="backers">
+  <div class="section-header reveal">
+    <div class="section-tag">08 — Investors</div>
+    <h2 class="section-title">Backed By The <span class="acc2">Best</span></h2>
+    <p class="section-desc">Concrete (Blueprint Finance) has raised funding from top-tier venture capital and crypto-native investors, validating its institutional vision.</p>
+  </div>
+
+  <div class="investors-strip reveal">
+    <div class="investor-chip">Polychain Capital</div>
+    <div class="investor-chip">VanEck</div>
+    <div class="investor-chip">YZi Labs</div>
+    <div class="investor-chip">Portal Ventures</div>
+    <div class="investor-chip">Hashed</div>
+    <div class="investor-chip">Tribe Capital</div>
+    <div class="investor-chip">Hypersphere</div>
+    <div class="investor-chip">Auros</div>
+    <div class="investor-chip">Leadblock Partners</div>
+    <div class="investor-chip">Presto</div>
+    <div class="investor-chip">Halo Capital</div>
+    <div class="investor-chip">Lightshift</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- COMMUNITY TOOLS -->
+<section class="section" id="tools">
+  <div class="section-header reveal">
+    <div class="section-tag">09 — Community Tools</div>
+    <h2 class="section-title">Ecosystem <span class="acc3">Tools &amp; Games</span></h2>
+    <p class="section-desc">The Concrete community has built a rich suite of independent tools, dashboards, and games to support, educate, and entertain protocol users. All are unofficial community projects.</p>
+  </div>
+
+  <div class="tools-grid reveal">
+
+    <!-- Concrete Builder Suite -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-icon">🏗️</div>
+        <div>
+          <h3>Concrete Builder Suite</h3>
+          <div class="tool-url">concrete-builder-suite.vercel.app</div>
+        </div>
+      </div>
+      <div class="tool-card-body">
+        <p>The central hub aggregating all community-built tools into one place. Displays live protocol data including Total Value Locked, top vault APY, and network stats. Acts as a launchpad for every other tool in this list with detailed descriptions of each.</p>
+        <ul class="tool-features">
+          <li><span class="feat-icon">⟳</span> Live TVL & APY data from app.concrete.xyz</li>
+          <li><span class="feat-icon">📋</span> Directory of all analytical and interactive tools</li>
+          <li><span class="feat-icon">🔗</span> Quick links to official protocol entry points</li>
+          <li><span class="feat-icon">📱</span> Mobile & desktop responsive</li>
+        </ul>
+      </div>
+      <div class="tool-card-footer">
+        <a href="https://concrete-builder-suite.vercel.app" target="_blank" class="tool-link">Open Suite →</a>
+        <span class="card-tag tag-green">Hub</span>
+      </div>
+    </div>
+
+    <!-- Concrete Assistant -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-icon">🤖</div>
+        <div>
+          <h3>Concrete Assistant</h3>
+          <div class="tool-url">concrete-assistant.streamlit.app</div>
+        </div>
+      </div>
+      <div class="tool-card-body">
+        <p>An AI-powered chatbot specifically trained to answer questions about the Concrete Protocol in real-time. Perfect for new users who want instant answers without reading docs, or experienced users needing quick protocol lookups.</p>
+        <ul class="tool-features">
+          <li><span class="feat-icon">💬</span> Ask about vault APYs, strategies, and features</li>
+          <li><span class="feat-icon">⚡</span> Real-time protocol support and Q&A</li>
+          <li><span class="feat-icon">📖</span> Covers liquidation protection, borrowing, Points</li>
+          <li><span class="feat-icon">🆕</span> Great for onboarding new community members</li>
+        </ul>
+      </div>
+      <div class="tool-card-footer">
+        <a href="https://concrete-assistant.streamlit.app" target="_blank" class="tool-link">Chat Now →</a>
+        <span class="card-tag tag-blue">AI Tool</span>
+      </div>
+    </div>
+
+    <!-- Vault Optimizer -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-icon">📊</div>
+        <div>
+          <h3>Vault Optimizer</h3>
+          <div class="tool-url">concrete-vault.streamlit.app</div>
+        </div>
+      </div>
+      <div class="tool-card-body">
+        <p>An interactive yield dashboard that visualizes risk-adjusted returns across Concrete's multi-asset vault portfolio. Designed for users who want data-driven insight before deciding where to allocate capital.</p>
+        <ul class="tool-features">
+          <li><span class="feat-icon">📈</span> Visual APY comparison across USDC, USDT, WBTC, weETH</li>
+          <li><span class="feat-icon">⚖️</span> Risk metrics and risk-adjusted return analysis</li>
+          <li><span class="feat-icon">🎯</span> Identify optimal deposit strategies</li>
+          <li><span class="feat-icon">🔢</span> Multi-asset portfolio view</li>
+        </ul>
+      </div>
+      <div class="tool-card-footer">
+        <a href="https://concrete-vault.streamlit.app" target="_blank" class="tool-link">Open Optimizer →</a>
+        <span class="card-tag tag-green">Analytics</span>
+      </div>
+    </div>
+
+    <!-- Concrete Hub -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-icon">⚡</div>
+        <div>
+          <h3>Concrete Community Hub</h3>
+          <div class="tool-url">concrete-hub-woad.vercel.app</div>
+        </div>
+      </div>
+      <div class="tool-card-body">
+        <p>Live yield intelligence dashboard with multiple professional-grade analysis tools. Pulls real-time data from DeFiLlama, Morpho API, and Beaconchain to give the most accurate and current picture of Concrete's performance.</p>
+        <ul class="tool-features">
+          <li><span class="feat-icon">⚡</span> Quant Simulator — model your deposit returns</li>
+          <li><span class="feat-icon">💰</span> Yield Calculator with custom deposit amounts</li>
+          <li><span class="feat-icon">📊</span> APY Tracker — live rates across all vaults</li>
+          <li><span class="feat-icon">🔐</span> Risk Comparator — DeFi vs TradFi comparison</li>
+          <li><span class="feat-icon">⛽</span> Gas Analyzer — optimize transaction timing</li>
+          <li><span class="feat-icon">🏦</span> DeFi vs TradFi yield benchmarking</li>
+        </ul>
+      </div>
+      <div class="tool-card-footer">
+        <a href="https://concrete-hub-woad.vercel.app" target="_blank" class="tool-link">Open Hub →</a>
+        <span class="card-tag tag-purple">Intelligence</span>
+      </div>
+    </div>
+
+    <!-- MOAI Saves Game -->
+    <div class="tool-card game-card">
+      <div class="tool-card-header">
+        <div class="tool-icon">🗿</div>
+        <div>
+          <h3>MOAI SAVES: DeFi Rescue</h3>
+          <div class="tool-url">moai-defi-rescue.vercel.app</div>
+        </div>
+      </div>
+      <div class="tool-card-body">
+        <p>A full browser arcade game teaching Concrete's DeFi mechanics through gameplay. Defend the vault across escalating waves in this fast-paced action game — catch depositors, block liquidators, and earn a spot on the Hall of Stone leaderboard. The most unique way to learn DeFi.</p>
+        <ul class="tool-features">
+          <li><span class="feat-icon">🏦</span> Catch vault depositors to grow your score</li>
+          <li><span class="feat-icon">💀</span> Block red liquidators to protect the vault</li>
+          <li><span class="feat-icon">💥</span> Smash enemies for wave bonus multipliers</li>
+          <li><span class="feat-icon">🛡️</span> Stone Shield — clutch defense special ability</li>
+          <li><span class="feat-icon">🏆</span> Hall of Stone — global leaderboard rankings</li>
+          <li><span class="feat-icon">☠️</span> Degen Mode — high difficulty challenge runs</li>
+        </ul>
+      </div>
+      <div class="tool-card-footer">
+        <a href="https://moai-defi-rescue.vercel.app" target="_blank" class="tool-link">🎮 Play Now →</a>
+        <span class="card-tag tag-purple">🗿 Game</span>
+      </div>
+    </div>
+
+    <!-- Concrete Run -->
+    <div class="tool-card">
+      <div class="tool-card-header">
+        <div class="tool-icon">⬡</div>
+        <div>
+          <h3>Concrete Run</h3>
+          <div class="tool-url">concrete-run.vercel.app</div>
+        </div>
+      </div>
+      <div class="tool-card-body">
+        <p>A zero-friction navigation portal that aggregates all key Concrete Protocol entry points into one page. The fastest way to jump to app.concrete.xyz or points.concrete.xyz. Ideal for new community members discovering the protocol who want quick access without searching.</p>
+        <ul class="tool-features">
+          <li><span class="feat-icon">⬡</span> Direct link to app.concrete.xyz vault platform</li>
+          <li><span class="feat-icon">⬡</span> Direct link to points.concrete.xyz quests hub</li>
+          <li><span class="feat-icon">⚡</span> Fast Vercel CDN — globally optimized load</li>
+          <li><span class="feat-icon">📱</span> Mobile & desktop responsive layout</li>
+        </ul>
+      </div>
+      <div class="tool-card-footer">
+        <a href="https://concrete-run.vercel.app" target="_blank" class="tool-link">Open Portal →</a>
+        <span class="card-tag tag-green">Navigation</span>
+      </div>
+    </div>
+
+    <!-- Concrete Moai -->
+    <div class="tool-card game-card">
+      <div class="tool-card-header">
+        <div class="tool-icon">🗿</div>
+        <div>
+          <h3>Concrete Moai App</h3>
+          <div class="tool-url">concrete-moai.streamlit.app</div>
+        </div>
+      </div>
+      <div class="tool-card-body">
+        <p>A Streamlit-based community app celebrating the MOAI identity within the Concrete ecosystem. An interactive experience centered on the Moai brand and community participation. Part of the broader suite of community engagement tools.</p>
+        <ul class="tool-features">
+          <li><span class="feat-icon">🗿</span> MOAI community identity experience</li>
+          <li><span class="feat-icon">🎯</span> Community-focused interactive content</li>
+          <li><span class="feat-icon">💎</span> Part of the official community builder suite</li>
+        </ul>
+      </div>
+      <div class="tool-card-footer">
+        <a href="https://concrete-moai.streamlit.app" target="_blank" class="tool-link">Open →</a>
+        <span class="card-tag tag-purple">Community</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- GLOSSARY -->
+<section class="section" id="glossary">
+  <div class="section-header reveal">
+    <div class="section-tag">10 — Reference</div>
+    <h2 class="section-title">DeFi & <span class="acc">Concrete</span> Glossary</h2>
+    <p class="section-desc">Every term you need to know — from absolute basics to expert-level Concrete-specific concepts.</p>
+  </div>
+
+  <div class="glossary reveal">
+    <div class="glossary-term">
+      <div class="g-term">Vault</div>
+      <div class="g-def">A smart contract that accepts deposits, issues shares, and manages underlying yield strategies. ERC-4626 standard on Concrete.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">APY</div>
+      <div class="g-def">Annual Percentage Yield — your annual return including compounding. A 10% APY on $10,000 = ~$1,000/year.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">TVL</div>
+      <div class="g-def">Total Value Locked — the total USD value of assets deposited in a vault or protocol. Higher TVL = more trust/usage.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">ctTokens</div>
+      <div class="g-def">Concrete vault shares. When you deposit USDT, you receive ctUSDT. These appreciate in value as yield compounds inside the vault.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">ERC-4626</div>
+      <div class="g-def">Ethereum token standard for tokenized vaults. Ensures all vault shares are composable and usable across the DeFi ecosystem.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">AssetCX</div>
+      <div class="g-def">Concrete's custodian yield product. Assets stay in institutional custody (BitGo, Fireblocks, etc.) while earning on-chain yield.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">Liquidation</div>
+      <div class="g-def">In lending protocols, when a borrower's collateral falls below a threshold, their position gets liquidated (collateral seized) to repay the loan.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">Restaking</div>
+      <div class="g-def">Using already-staked ETH as collateral in additional protocols (like EigenLayer) to earn extra yield on top of base staking rewards.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">weETH</div>
+      <div class="g-def">Wrapped eETH — a liquid restaking token from Ether.fi. Earns ETH staking yield + EigenLayer restaking yield simultaneously.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">Morpho</div>
+      <div class="g-def">A DeFi lending protocol that Concrete uses as a strategy layer. Morpho optimizes lending rates between Aave and Compound.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">Pendle</div>
+      <div class="g-def">A DeFi protocol that tokenizes yield, allowing users to trade future yield separately from principal. Concrete routes funds there for enhanced returns.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">Enso</div>
+      <div class="g-def">The aggregator integration used by Concrete to enable "Swap and Deposit" — allowing users to deposit with any token, auto-swapped in one transaction.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">Berachain</div>
+      <div class="g-def">A new EVM blockchain with a Proof-of-Liquidity consensus mechanism. Concrete has multiple vaults targeting Berachain ecosystem incentives.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">Katana</div>
+      <div class="g-def">A DeFi-focused blockchain. Concrete's Katana AUSD vault offers 86% APY driven by SUSHI and KAT token incentives.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">Concrete Points</div>
+      <div class="g-def">The protocol's reward currency earned through deposits and social tasks. Widely believed to be a token airdrop precursor.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">Absinthe</div>
+      <div class="g-def">The third-party points infrastructure provider that powers Concrete's points tracking and leaderboard system at points.concrete.xyz.</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">Blueprint Finance</div>
+      <div class="g-def">The legal entity behind Concrete protocol. The footer of concrete.xyz reads "© 2026 Blueprint Finance."</div>
+    </div>
+    <div class="glossary-term">
+      <div class="g-term">MOAI 🗿</div>
+      <div class="g-def">The community identity of active Concrete protocol participants. Derived from Easter Island stone statues — representing solidity, permanence, and community.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- OFFICIAL LINKS -->
+<section class="section" id="links">
+  <div class="section-header">
+    <div class="section-tag">11 — Quick Links</div>
+    <h2 class="section-title">All Official <span class="acc2">Links</span></h2>
+    <p class="section-desc">Every official Concrete Protocol and community resource in one place.</p>
+  </div>
+
+  <div style="margin-bottom:24px;">
+    <p style="font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:12px;letter-spacing:1px;">▸ OFFICIAL PROTOCOL</p>
+    <div class="links-grid">
+      <a href="https://concrete.xyz" target="_blank" class="official-link"><div class="link-icon">🏠</div><div class="link-info"><div class="link-title">Main Website</div><div class="link-url">concrete.xyz</div></div></a>
+      <a href="https://app.concrete.xyz/earn" target="_blank" class="official-link"><div class="link-icon">💰</div><div class="link-info"><div class="link-title">Earn App</div><div class="link-url">app.concrete.xyz</div></div></a>
+      <a href="https://points.concrete.xyz/home" target="_blank" class="official-link"><div class="link-icon">⭐</div><div class="link-info"><div class="link-title">Points Program</div><div class="link-url">points.concrete.xyz</div></div></a>
+      <a href="https://enterprise.concrete.xyz" target="_blank" class="official-link"><div class="link-icon">🏢</div><div class="link-info"><div class="link-title">Enterprise App</div><div class="link-url">enterprise.concrete.xyz</div></div></a>
+      <a href="https://docs.concrete.xyz" target="_blank" class="official-link"><div class="link-icon">📄</div><div class="link-info"><div class="link-title">Help Center / Docs</div><div class="link-url">docs.concrete.xyz</div></div></a>
+      <a href="https://developers.concrete.xyz" target="_blank" class="official-link"><div class="link-icon">⚙️</div><div class="link-info"><div class="link-title">Developer Docs</div><div class="link-url">developers.concrete.xyz</div></div></a>
+      <a href="https://wbtc.concrete.xyz" target="_blank" class="official-link"><div class="link-icon">₿</div><div class="link-info"><div class="link-title">WBTC Vault</div><div class="link-url">wbtc.concrete.xyz</div></div></a>
+      <a href="https://concrete.xyz/blog" target="_blank" class="official-link"><div class="link-icon">📰</div><div class="link-info"><div class="link-title">Official Blog</div><div class="link-url">concrete.xyz/blog</div></div></a>
+    </div>
+  </div>
+
+  <div style="margin-bottom:24px;">
+    <p style="font-family:'DM Mono',monospace;font-size:12px;color:var(--accent3);margin-bottom:12px;letter-spacing:1px;">▸ COMMUNITY SOCIALS</p>
+    <div class="links-grid">
+      <a href="https://x.com/ConcreteXYZ" target="_blank" class="official-link"><div class="link-icon">𝕏</div><div class="link-info"><div class="link-title">Twitter / X</div><div class="link-url">@ConcreteXYZ</div></div></a>
+      <a href="https://discord.gg/concretexyz" target="_blank" class="official-link"><div class="link-icon">💬</div><div class="link-info"><div class="link-title">Discord</div><div class="link-url">discord.gg/concretexyz</div></div></a>
+      <a href="https://mirror.xyz/concretexyz.eth" target="_blank" class="official-link"><div class="link-icon">📝</div><div class="link-info"><div class="link-title">Mirror Blog</div><div class="link-url">mirror.xyz/concretexyz.eth</div></div></a>
+      <a href="https://concrete.xyz/blog" target="_blank" class="official-link"><div class="link-icon">📖</div><div class="link-info"><div class="link-title">Official Blog</div><div class="link-url">concrete.xyz/blog</div></div></a>
+    </div>
+  </div>
+
+  <div>
+    <p style="font-family:'DM Mono',monospace;font-size:12px;color:var(--accent2);margin-bottom:12px;letter-spacing:1px;">▸ COMMUNITY TOOLS</p>
+    <div class="links-grid">
+      <a href="https://concrete-builder-suite.vercel.app" target="_blank" class="official-link"><div class="link-icon">🏗️</div><div class="link-info"><div class="link-title">Builder Suite</div><div class="link-url">concrete-builder-suite.vercel.app</div></div></a>
+      <a href="https://concrete-assistant.streamlit.app" target="_blank" class="official-link"><div class="link-icon">🤖</div><div class="link-info"><div class="link-title">AI Assistant</div><div class="link-url">concrete-assistant.streamlit.app</div></div></a>
+      <a href="https://concrete-vault.streamlit.app" target="_blank" class="official-link"><div class="link-icon">📊</div><div class="link-info"><div class="link-title">Vault Optimizer</div><div class="link-url">concrete-vault.streamlit.app</div></div></a>
+      <a href="https://concrete-hub-woad.vercel.app" target="_blank" class="official-link"><div class="link-icon">⚡</div><div class="link-info"><div class="link-title">Community Hub</div><div class="link-url">concrete-hub-woad.vercel.app</div></div></a>
+      <a href="https://moai-defi-rescue.vercel.app" target="_blank" class="official-link"><div class="link-icon">🗿</div><div class="link-info"><div class="link-title">MOAI SAVES Game</div><div class="link-url">moai-defi-rescue.vercel.app</div></div></a>
+      <a href="https://concrete-run.vercel.app" target="_blank" class="official-link"><div class="link-icon">⬡</div><div class="link-info"><div class="link-title">Concrete Run Portal</div><div class="link-url">concrete-run.vercel.app</div></div></a>
+      <a href="https://concrete-moai.streamlit.app" target="_blank" class="official-link"><div class="link-icon">🗿</div><div class="link-info"><div class="link-title">Concrete Moai App</div><div class="link-url">concrete-moai.streamlit.app</div></div></a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CTA BANNER -->
+<div style="max-width:1200px;margin:0 auto;padding:40px;">
+  <div class="feature-banner">
+    <div>
+      <h2>Ready to Start Earning?</h2>
+      <p>Connect your wallet, deposit any supported asset, and start earning competitive yield plus Concrete Points immediately. The vault does the work — you earn while you sleep. 🗿</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0;">
+      <a href="https://app.concrete.xyz/earn" target="_blank" class="btn-primary">Launch Earn App</a>
+      <a href="https://points.concrete.xyz" target="_blank" class="btn-secondary">Earn Points</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🗿 CONCRETE.XYZ</div>
+  <p>Institutional-Grade On-Chain Finance Yield Infrastructure</p>
+  <p style="margin-top:4px;">© 2026 Blueprint Finance · Built by the Community</p>
+  <div class="disclaimer">
+    ⚠️ This guide is an independent community resource — not official documentation from Concrete / Blueprint Finance. All APYs shown are dynamic and subject to change. DeFi carries significant risk including smart contract vulnerabilities, market risk, and potential loss of funds. This is not financial advice. Always DYOR before depositing.
+  </div>
+</footer>
+
+</body>
+</html>
